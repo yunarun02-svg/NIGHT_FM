@@ -26,10 +26,12 @@
   </div>
 </aside>
 <main>
-  <div class="tabs"><button class="on" data-mt="pv">LECTEUR</button><button data-mt="qv">FILE D'ATTENTE (<span id="qc">0</span>)</button><button data-mt="wv">WISHLIST</button></div>
+  <div class="tabs"><button class="on" data-mt="pv">LECTEUR</button><button data-mt="qv">FILE D'ATTENTE (<span id="qc">0</span>)</button><button data-mt="wv">WISHLIST</button><button data-mt="sv">STATS</button><button data-mt="lv">PAROLES</button></div>
   <div id="pv"><h2 id="vt">ALL TRACKS</h2><input type="search" id="q" placeholder="Rechercher un titre, un artiste..."><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:52px"></th></tr></thead><tbody id="tb"></tbody></table></div>
   <div id="qv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:120px"></th></tr></thead><tbody id="qb"></tbody></table></div>
   <div id="wv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:150px"></th></tr></thead><tbody id="wb"></tbody></table></div>
+  <div id="sv" style="display:none"></div>
+  <div id="lv" style="display:none"><h2 id="lt" style="margin-top:0">PAROLES</h2><div id="lb"><p class="dim">Lance un morceau pour afficher ses paroles.</p></div></div>
 </main>
 <aside id="R">
   <h1 class="logo" style="font-size:1.1rem">PLAYLISTS</h1>
@@ -39,7 +41,7 @@
   <button class="item" id="newpl" style="border-style:dashed">+ NOUVELLE PLAYLIST</button>
 </aside>
 <footer>
-  <div class="cur"><div class="cov" id="cov">N/A</div><div style="min-width:0"><b id="ti">Aucun média</b><span class="dim" id="ar">—</span> <a id="ly" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none" title="Rechercher les paroles">🎙️</a></div></div>
+  <div class="cur"><div class="cov" id="cov">N/A</div><div style="min-width:0"><b id="ti">Aucun média</b><span class="dim" id="ar">—</span> <button id="ly" style="display:none;padding:1px 5px;margin-left:6px" title="Afficher les paroles" aria-label="Afficher les paroles">🎙️</button></div></div>
   <div><div class="ctr"><button id="sh" title="Aléatoire">⥦</button><button id="pv2" title="Précédent">⏮</button><button id="pb">▶</button><button id="nx" title="Suivant">⏭</button><button id="rp" title="Rejouer">⟳</button></div>
   <div class="prog"><span id="ct">00:00</span><div id="bar"><div id="bf"></div></div><span id="du">00:00</span></div></div>
   <div class="ext"><span class="dim">BASS</span><div style="position:relative"><button class="bb" id="bb">OFF</button><div id="bm"><div data-b="off">OFF</div><div data-b="low">FAIBLE</div><div data-b="mid">MOYEN</div><div data-b="high">ÉLEVÉ</div></div></div>
@@ -54,9 +56,13 @@
   <p class="dim" style="margin-top:14px">Clé API Last.fm</p><input type="text" id="key" placeholder="Coller la clé ici...">
   <p style="margin-top:14px"><label><input type="checkbox" id="scan"> Lignes de scan (effet CRT)</label></p>
   <p style="margin:6px 0 16px"><label><input type="checkbox" id="pulse"> Pulsation sur les basses</label></p>
-  <button id="close" style="width:100%;border-color:var(--a);color:var(--a)">FERMER</button>
+  <p class="dim" style="margin-top:14px">Données (réglages, favoris, playlists, wishlist, stats)</p>
+  <div class="row" style="margin-top:6px"><button class="item" id="exp">EXPORTER</button><button class="item" id="imp">IMPORTER</button></div>
+  <input type="file" id="impf" accept=".json,application/json" hidden>
+  <button id="close" style="width:100%;border-color:var(--a);color:var(--a);margin-top:10px">FERMER</button>
 </div></div>
 <div id="menu"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
