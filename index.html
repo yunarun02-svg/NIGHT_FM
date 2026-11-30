@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHT_FM</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<audio id="au"></audio><input type="file" id="fin" webkitdirectory multiple hidden>
+<div id="app">
+<aside id="L">
+  <h1 class="logo">NIGHT_FM</h1>
+  <div class="tabs"><button class="on" data-lt="fold">DOSSIERS</button><button data-lt="reco">RECOMMANDATION</button></div>
+  <div id="p-fold">
+    <button class="item" id="pick" style="border-color:var(--a);color:var(--a)">[ SÉLECTIONNER UN DOSSIER ]</button>
+    <button class="item" id="recon" style="display:none"></button>
+    <p class="dim" id="cnt">0 morceau chargé</p>
+    <h2>DOSSIERS</h2><div id="folders"><p class="dim">Aucun dossier. Sélectionne ton dossier de musique.</p></div>
+  </div>
+  <div id="p-reco" style="display:none">
+    <p class="dim">Clé API Last.fm : à renseigner dans ⚙ paramètres.</p>
+    <h2>TRACKS SIMILAIRES</h2><div id="recos"><p class="dim">Lance un morceau pour voir des suggestions.</p></div>
+  </div>
+</aside>
+<main>
+  <div class="tabs"><button class="on" data-mt="pv">LECTEUR</button><button data-mt="qv">FILE D'ATTENTE (<span id="qc">0</span>)</button><button data-mt="wv">WISHLIST</button></div>
+  <div id="pv"><h2 id="vt">ALL TRACKS</h2><input type="search" id="q" placeholder="Rechercher un titre, un artiste..."><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:52px"></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div id="qv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:120px"></th></tr></thead><tbody id="qb"></tbody></table></div>
+  <div id="wv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:150px"></th></tr></thead><tbody id="wb"></tbody></table></div>
+</main>
+<aside id="R">
+  <h1 class="logo" style="font-size:1.1rem">PLAYLISTS</h1>
+  <button class="item on" data-v="ALL">⚡ ALL TRACKS</button>
+  <button class="item" data-v="MOOD">♥ MOOD</button>
+  <h2>MES PLAYLISTS</h2><div id="pls"></div>
+  <button class="item" id="newpl" style="border-style:dashed">+ NOUVELLE PLAYLIST</button>
+</aside>
+<footer>
+  <div class="cur"><div class="cov" id="cov">N/A</div><div style="min-width:0"><b id="ti">Aucun média</b><span class="dim" id="ar">—</span> <a id="ly" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none" title="Rechercher les paroles">🎙️</a></div></div>
+  <div><div class="ctr"><button id="sh" title="Aléatoire">⥦</button><button id="pv2" title="Précédent">⏮</button><button id="pb">▶</button><button id="nx" title="Suivant">⏭</button><button id="rp" title="Rejouer">⟳</button></div>
+  <div class="prog"><span id="ct">00:00</span><div id="bar"><div id="bf"></div></div><span id="du">00:00</span></div></div>
+  <div class="ext"><span class="dim">BASS</span><div style="position:relative"><button class="bb" id="bb">OFF</button><div id="bm"><div data-b="off">OFF</div><div data-b="low">FAIBLE</div><div data-b="mid">MOYEN</div><div data-b="high">ÉLEVÉ</div></div></div>
+  <input type="range" id="vol" min="0" max="1" step="0.05" title="Volume"><button id="gear" title="Paramètres">⚙</button></div>
+</footer>
+</div>
+<div id="modal"><div>
+  <h2 style="margin-top:0">PARAMÈTRES</h2>
+  <p class="dim">Couleur</p><div class="sw" id="sw"></div>
+  <input type="color" id="cc" style="width:100%;height:32px;background:#000;border:1px solid var(--l)">
+  <input type="text" id="hx" placeholder="Code couleur : #00ff66" maxlength="7" style="margin-top:8px">
+  <p class="dim" style="margin-top:14px">Clé API Last.fm</p><input type="text" id="key" placeholder="Coller la clé ici...">
+  <p style="margin-top:14px"><label><input type="checkbox" id="scan"> Lignes de scan (effet CRT)</label></p>
+  <p style="margin:6px 0 16px"><label><input type="checkbox" id="pulse"> Pulsation sur les basses</label></p>
+  <button id="close" style="width:100%;border-color:var(--a);color:var(--a)">FERMER</button>
+</div></div>
+<div id="menu"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

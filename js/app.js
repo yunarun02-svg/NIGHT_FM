@@ -1,134 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NIGHT_FM</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
-<style>
-:root{--a:#00ff66;--bg:#000;--pan:#000;--dim:#fff;--tx:#fff;--m:#ff2bd6;--g:color-mix(in srgb,var(--a) 45%,transparent);--l:color-mix(in srgb,var(--a) 22%,transparent);--p:0}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--tx);font:14px 'Share Tech Mono','Courier New',monospace;overflow:hidden}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
-body.noscan::after{display:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:1px solid var(--l);padding:5px 9px;transition:.15s}
-button:hover,button:focus-visible{border-color:var(--a);color:var(--a);box-shadow:0 0 10px var(--g);outline:none}
-#app{display:grid;grid-template-columns:260px 1fr 240px;grid-template-rows:1fr 92px;height:100%}
-aside,main{overflow-y:auto;padding:14px;background:var(--pan);scrollbar-width:thin;scrollbar-color:var(--l) transparent}
-aside#L{border-right:1px solid var(--l)}aside#R{border-left:1px solid var(--l)}
-main{background:var(--bg)}
-.logo{font-size:1.6rem;letter-spacing:4px;color:var(--a);text-shadow:0 0 12px var(--a),2px 0 var(--m),-2px 0 #0ff;margin-bottom:14px;animation:gl 6s infinite}
-@keyframes gl{0%,94%,100%{text-shadow:0 0 12px var(--a),0 0 0 transparent}95%{text-shadow:-3px 0 var(--m),3px 0 #0ff}97%{text-shadow:3px 0 var(--m),-3px 0 #0ff}}
-@media(prefers-reduced-motion:reduce){.logo{animation:none}}
-h2{font-size:.78rem;color:var(--a);letter-spacing:2px;margin:16px 0 8px;font-weight:400}
-h2::before{content:"> "}
-.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-.tabs button.on{background:var(--l);border-color:var(--a);color:var(--a);box-shadow:0 0 10px var(--g)}
-.item{display:block;width:100%;text-align:left;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item.on{border-color:var(--a);color:var(--a);background:var(--l);box-shadow:inset 3px 0 var(--a)}
-.row{display:flex;gap:4px;margin-bottom:6px}.row .item{margin:0;flex:1;min-width:0}.row button:not(.item){padding:5px 7px}
-.dim{color:var(--dim);font-size:.8rem}
-input[type=text],input[type=search]{width:100%;background:#000;border:1px solid var(--l);padding:8px 10px;outline:none}
-input[type=text]:focus,input[type=search]:focus{border-color:var(--a);box-shadow:0 0 10px var(--g)}
-table{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
-th{color:var(--dim);font-weight:400;text-align:left;padding:6px;border-bottom:1px solid var(--l);font-size:.78rem}
-td{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.04);max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-tr.t{cursor:pointer}tr.t:hover td{background:var(--l)}
-tr.play td{color:var(--a);text-shadow:0 0 8px var(--a);background:var(--l)}
-td.ac{text-align:right;overflow:visible}
-.tt{display:flex;align-items:center;gap:8px;min-width:0}.tt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.th{width:30px;height:30px;flex:none;border:1px solid var(--l);background:var(--l) center/cover;display:grid;place-items:center;font-size:.8rem}
-.hrt{color:var(--m);flex:none;font-weight:400}
-td.ac button{padding:2px 6px;margin-left:3px}
-.hot{color:var(--m)!important;border-color:var(--m)!important}
-.reco{border-left:2px solid var(--a);padding:6px 8px;margin-bottom:8px;background:var(--l)}
-footer{grid-column:1/-1;border-top:1px solid var(--a);box-shadow:0 -4px 12px var(--l);position:relative;background:#000;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:14px;padding:8px 16px}
-footer::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:0 -6px 40px var(--g);opacity:var(--p);will-change:opacity}
-.cur{display:flex;gap:10px;align-items:center;min-width:0}
-.cov{width:56px;height:56px;border:1px solid var(--a);background:var(--l) center/cover;display:grid;place-items:center;color:var(--dim);flex:none}
-.cur b{display:block;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ctr{display:flex;justify-content:center;gap:8px}
-.ctr button{width:36px;height:30px;padding:0}
-.ctr #pb{width:46px;border-color:var(--a);color:var(--a)}
-.ctr button.on{color:var(--a);border-color:var(--a);box-shadow:0 0 10px var(--g)}
-.prog{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.75rem;color:var(--dim)}
-#bar{flex:1;height:6px;background:var(--l);cursor:pointer}#bf{height:100%;width:0;background:var(--a);box-shadow:0 0 8px var(--a)}
-.ext{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-.bb{min-width:78px;font-size:.8rem}.bb.on{background:var(--a);color:#000;border-color:var(--a);box-shadow:0 0 10px var(--g)}.bb.on:hover{color:#000}
-#bm{display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#000;border:1px solid var(--a);box-shadow:0 0 16px var(--g);min-width:100%;z-index:60}#bm.on{display:block}
-#bm div{padding:7px 12px;cursor:pointer}#bm div:hover,#bm div.on{background:var(--l);color:var(--a)}
-input.bad{border-color:#f33!important}
-input[type=range]{accent-color:var(--a);width:80px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:100}
-#modal.on{display:grid}
-#modal>div{background:var(--pan);border:1px solid var(--a);box-shadow:0 0 30px var(--g);padding:22px;width:min(420px,92vw)}
-.sw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.sw button{width:30px;height:30px;padding:0}
-#menu{position:fixed;display:none;background:#000;border:1px solid var(--a);z-index:98;min-width:180px;box-shadow:0 0 16px var(--g)}
-#menu{max-height:60vh;overflow-y:auto}#menu div{padding:7px 12px;cursor:pointer}#menu div:hover{background:var(--l);color:var(--a)}#menu .sep{cursor:default;opacity:.55;font-size:.72rem;border-top:1px solid var(--l)}#menu .sep:hover{background:none;color:#fff}
-@media(max-width:900px){body{overflow:auto}#app{display:block;height:auto}aside,main{overflow:visible}footer{position:sticky;bottom:0;grid-template-columns:1fr;z-index:50}.ext{justify-content:center}}
-</style>
-</head>
-<body>
-<audio id="au"></audio><input type="file" id="fin" webkitdirectory multiple hidden>
-<div id="app">
-<aside id="L">
-  <h1 class="logo">NIGHT_FM</h1>
-  <div class="tabs"><button class="on" data-lt="fold">DOSSIERS</button><button data-lt="reco">RECOMMANDATION</button></div>
-  <div id="p-fold">
-    <button class="item" id="pick" style="border-color:var(--a);color:var(--a)">[ SÉLECTIONNER UN DOSSIER ]</button>
-    <button class="item" id="recon" style="display:none"></button>
-    <p class="dim" id="cnt">0 morceau chargé</p>
-    <h2>DOSSIERS</h2><div id="folders"><p class="dim">Aucun dossier. Sélectionne ton dossier de musique.</p></div>
-  </div>
-  <div id="p-reco" style="display:none">
-    <p class="dim">Clé API Last.fm : à renseigner dans ⚙ paramètres.</p>
-    <h2>TRACKS SIMILAIRES</h2><div id="recos"><p class="dim">Lance un morceau pour voir des suggestions.</p></div>
-  </div>
-</aside>
-<main>
-  <div class="tabs"><button class="on" data-mt="pv">LECTEUR</button><button data-mt="qv">FILE D'ATTENTE (<span id="qc">0</span>)</button><button data-mt="wv">WISHLIST</button></div>
-  <div id="pv"><h2 id="vt">ALL TRACKS</h2><input type="search" id="q" placeholder="Rechercher un titre, un artiste..."><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:52px"></th></tr></thead><tbody id="tb"></tbody></table></div>
-  <div id="qv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:120px"></th></tr></thead><tbody id="qb"></tbody></table></div>
-  <div id="wv" style="display:none"><table><thead><tr><th>TITRE</th><th style="width:30%">ARTISTE</th><th style="width:150px"></th></tr></thead><tbody id="wb"></tbody></table></div>
-</main>
-<aside id="R">
-  <h1 class="logo" style="font-size:1.1rem">PLAYLISTS</h1>
-  <button class="item on" data-v="ALL">⚡ ALL TRACKS</button>
-  <button class="item" data-v="MOOD">♥ MOOD</button>
-  <h2>MES PLAYLISTS</h2><div id="pls"></div>
-  <button class="item" id="newpl" style="border-style:dashed">+ NOUVELLE PLAYLIST</button>
-</aside>
-<footer>
-  <div class="cur"><div class="cov" id="cov">N/A</div><div style="min-width:0"><b id="ti">Aucun média</b><span class="dim" id="ar">—</span> <a id="ly" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none" title="Rechercher les paroles">🎙️</a></div></div>
-  <div><div class="ctr"><button id="sh" title="Aléatoire">⥦</button><button id="pv2" title="Précédent">⏮</button><button id="pb">▶</button><button id="nx" title="Suivant">⏭</button><button id="rp" title="Rejouer">⟳</button></div>
-  <div class="prog"><span id="ct">00:00</span><div id="bar"><div id="bf"></div></div><span id="du">00:00</span></div></div>
-  <div class="ext"><span class="dim">BASS</span><div style="position:relative"><button class="bb" id="bb">OFF</button><div id="bm"><div data-b="off">OFF</div><div data-b="low">FAIBLE</div><div data-b="mid">MOYEN</div><div data-b="high">ÉLEVÉ</div></div></div>
-  <input type="range" id="vol" min="0" max="1" step="0.05" title="Volume"><button id="gear" title="Paramètres">⚙</button></div>
-</footer>
-</div>
-<div id="modal"><div>
-  <h2 style="margin-top:0">PARAMÈTRES</h2>
-  <p class="dim">Couleur</p><div class="sw" id="sw"></div>
-  <input type="color" id="cc" style="width:100%;height:32px;background:#000;border:1px solid var(--l)">
-  <input type="text" id="hx" placeholder="Code couleur : #00ff66" maxlength="7" style="margin-top:8px">
-  <p class="dim" style="margin-top:14px">Clé API Last.fm</p><input type="text" id="key" placeholder="Coller la clé ici...">
-  <p style="margin-top:14px"><label><input type="checkbox" id="scan"> Lignes de scan (effet CRT)</label></p>
-  <p style="margin:6px 0 16px"><label><input type="checkbox" id="pulse"> Pulsation sur les basses</label></p>
-  <button id="close" style="width:100%;border-color:var(--a);color:var(--a)">FERMER</button>
-</div></div>
-<div id="menu"></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ls=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},sv=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const dt=t=>t.title.replace(/^\s*\d{1,3}\s*[.\-–_)]\s*/,'')||t.title;
-const thumb=t=>t.cover?`<div class="th" style="background-image:url('${t.cover}')"></div>`:'<div class="th">♪</div>';
-const fmt=s=>isNaN(s)?'00:00':String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+import { $, $$, ls, sv, esc, norm, dt, thumb, fmt } from './core/utils.js';
+import { idb } from './core/storage.js';
+
 const AUD=/\.(mp3|wav|ogg|flac|m4a|opus|aac)$/i,A=$('#au');
 let folders={},all=[],pl=[],view='ALL',queue=[],cur=null,shuf=false,deck=[],hist=[],hp=-1,ctx,bass,comp,an,raf,src,buf,last=0,lim=200,tot=0;
 let mood=new Set(ls('mood',ls('cyber_mood_paths',[]))),plists=ls('plists',[]),wish=ls('wish',ls('cyber_wishlist',[]));
@@ -152,7 +24,7 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('on')
 $('#vol').oninput=e=>{cfg.vol=+e.target.value;A.volume=cfg.vol;save()};
 
 /* ---------- Dossiers ---------- */
-const idb=(m,v)=>new Promise(r=>{try{const q=indexedDB.open('nfm',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>r();q.onsuccess=()=>{const s=q.result.transaction('k',m==='get'?'readonly':'readwrite').objectStore('k'),x=m==='get'?s.get('h'):s.put(v,'h');x.onsuccess=()=>r(x.result);x.onerror=()=>r()}}catch{r()}});
+
 function addTrack(file,path,folder){const t={file,path,folder,title:file.name.replace(/\.[^.]+$/,''),artist:'',cover:'',tagged:false};(folders[folder]??=[]).push(t);all.push(t)}
 async function walk(dir,prefix,top){for await(const [n,h] of dir.entries()){if(h.kind==='directory')await walk(h,prefix+n+'/',top||n);else if(AUD.test(n))addTrack(await h.getFile(),prefix+n,top||'Racine')}}
 async function loadHandle(h){folders={};all=[];$('#cnt').textContent='Analyse...';await walk(h,h.name+'/',null);afterLoad()}
@@ -280,6 +152,3 @@ function reco(t){const box=$('#recos');if(!cfg.key||!t.artist||t.artist==='Artis
 $('#recos').onclick=e=>{const b=e.target.closest('[data-wa]');if(!b)return;if(!wish.some(w=>w.artist===b.dataset.wa&&w.title===b.dataset.wt)){wish.push({artist:b.dataset.wa,title:b.dataset.wt});sv('wish',wish)}b.classList.add('hot')};
 
 applyCfg();renderPls();renderTable();
-</script>
-</body>
-</html>
